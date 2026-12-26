@@ -8,15 +8,90 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/favicon/favicon-192.png">
 <style>
-#uarl-home #season-7 { background: #fff; color: #101422; }
-#uarl-home #season-7 h2 { color: inherit; }
-#season-7 table { width: 100%; border-collapse: collapse; margin: 2rem 0 1rem; text-align: left; }
-#season-7 :is(th,td) { padding: 1rem .5rem; border-bottom: 1px solid #ccd1dc; text-align: left; }
-#season-7 thead { background: #101422; color: white; }
-@media (max-width: 760px) {
-  #season-7 thead { position: absolute; clip-path: inset(100%); width: 1px; overflow: hidden; }
-  #season-7 tbody tr { display: grid; padding: .8rem 0; border-top: 1px solid #ccd1dc; }
-  #season-7 tbody :is(th,td) { border: 0; padding: .15rem 0; }
+#uarl-home #season-7 {
+  position: relative;
+  background: var(--lime);
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: 34% minmax(0,1fr);
+  gap: 4vw;
+  align-items: center;
+  padding-block: clamp(3rem,6vw,7rem);
+  scroll-margin-top: 5rem;
+}
+#season-7::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(var(--ink) 0 25%, transparent 0 50%) 0 100% / 4rem 4rem;
+  mask-image: linear-gradient(25deg, #0005, transparent 24%);
+}
+#season-7 > * { position: relative; }
+#season-7 .s7-season {
+  display: inline-block;
+  background: var(--ink);
+  color: white;
+  padding: .5rem 1rem;
+  transform: skew(-10deg);
+  font: 900 .85rem/1 Inter, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+#season-7 .s7-season::before { content: "// "; color: var(--lime); }
+#uarl-home #s7-title {
+  font: italic 900 min(4.25vw,8rem)/.9 "Barlow Condensed", Arial, sans-serif;
+  letter-spacing: -.055em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 1.2rem 0;
+}
+#s7-title span { display: block; text-transform: uppercase; font-size: 1.95em; }
+#season-7 .s7-count { font-weight: 900; text-transform: uppercase; letter-spacing: .06em; }
+#season-7 .s7-board {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--ink);
+  color: white;
+  box-shadow: 9px 9px var(--hot);
+}
+#season-7 li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  padding: 1.25rem clamp(1rem,2vw,2.5rem);
+  border-left: .4rem solid var(--make);
+  border-bottom: 1px solid #ffffff35;
+}
+#season-7 .ford { --make: #57bbff; }
+#season-7 .chevy { --make: #ffbd47; }
+#season-7 .pending { --make: #c0a7ff; }
+#season-7 strong { display: block; font: 800 clamp(1.1rem,1.55vw,2rem)/1.1 "Barlow Condensed", Arial, sans-serif; }
+#season-7 small { display: block; margin-top: .35rem; color: var(--make); font: 800 .72rem/1.2 Inter, sans-serif; text-transform: uppercase; letter-spacing: .1em; }
+#season-7 .s7-cars { padding-inline: 5px; display: flex; flex-wrap: wrap; gap: .32rem; }
+#season-7 b {
+  display: grid;
+  place-items: center;
+  min-width: 1.85em;
+  padding: .31em .25em;
+  background: var(--paper);
+  color: var(--ink);
+  transform: skew(-9deg);
+  font: 900 clamp(1.1rem,1.55vw,2rem)/1 "Barlow Condensed", Arial, sans-serif;
+}
+#season-7 .s7-tbd { background: transparent; color: var(--make); border: 1px dashed; }
+#season-7 .s7-pt { background: var(--lime); }
+#season-7 .s7-note { flex-basis: 100%; color: #d1d3dc; font-size: .87rem; }
+@media (max-width: 1050px) {
+  #uarl-home #season-7 { grid-template-columns: 1fr; gap: 2rem; }
+  #uarl-home #s7-title { font-size: 9vw; }
+  #s7-title span { display: inline; font-size: inherit; }
+}
+@media (max-width: 640px) {
+  #season-7 li { align-items: flex-start; flex-direction: column; }
+  #season-7 .s7-note { flex-basis: auto; }
 }
 </style>
 </head><body data-route="/">
@@ -1516,19 +1591,35 @@ button[aria-label="Return to the Race Center filters"] {
   </section>
 
   <section class="uarl-section-pad" id="season-7" aria-labelledby="s7-title">
-    <div class="uarl-section-kicker">Season 7</div>
-    <h2 id="s7-title">Team re-signings</h2>
-    <table aria-labelledby="s7-title">
-      <thead><tr><th scope="col">Team</th><th scope="col">Manufacturer</th><th scope="col">Car numbers</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Penske Racing</th><td>Ford</td><td>#22, #12</td></tr>
-        <tr><th scope="row">Dakota Sullivan Racing</th><td>Chevrolet</td><td>#16, #19</td></tr>
-        <tr><th scope="row">Aetherwing eMotorsports</th><td>TBA</td><td>#28, #33, #42, TBD</td></tr>
-        <tr><th scope="row">Goat Whitlock Motorsport</th><td>Chevrolet</td><td>#9, #24, #48, #84</td></tr>
-        <tr><th scope="row">Avery Motorsports</th><td>Ford</td><td>#05, #5, #6, #56 · #73 (part-time)</td></tr>
-      </tbody>
-    </table>
-    <p>Goat Whitlock Motorsport brings back #48 in place of #25 and keeps #84.</p>
+    <div>
+      <div class="s7-season">Season 7</div>
+      <h2 id="s7-title"><span>Team</span> Re-signings</h2>
+      <div class="s7-count">5 teams &nbsp; / &nbsp; 17 entries</div>
+    </div>
+    <ul class="s7-board" aria-label="Returning teams and car numbers">
+      <li class="ford">
+        <div><strong>Penske Racing</strong><small>Ford</small></div>
+        <div class="s7-cars"><b>#22</b><b>#12</b></div>
+      </li>
+      <li class="chevy">
+        <div><strong>Dakota Sullivan Racing</strong><small>Chevrolet</small></div>
+        <div class="s7-cars"><b>#16</b><b>#19</b></div>
+      </li>
+      <li class="pending">
+        <div><strong>Aetherwing eMotorsports</strong><small>Manufacturer TBA</small></div>
+        <div class="s7-cars"><b>#28</b><b>#33</b><b>#42</b><b class="s7-tbd">TBD</b></div>
+      </li>
+      <li class="chevy">
+        <div><strong>Goat Whitlock Motorsport</strong><small>Chevrolet</small></div>
+        <div class="s7-cars"><b>#9</b><b>#24</b><b>#48</b><b>#84</b></div>
+        <span class="s7-note">#48 returns in place of #25. #84 stays on the team.</span>
+      </li>
+      <li class="ford">
+        <div><strong>Avery Motorsports</strong><small>Ford</small></div>
+        <div class="s7-cars"><b>#05</b><b>#5</b><b>#6</b><b>#56</b><b class="s7-pt">#73</b></div>
+        <span class="s7-note">#73 runs part-time. The other four entries are full-time.</span>
+      </li>
+    </ul>
   </section>
 
   <section class="uarl-explore uarl-section-pad">
