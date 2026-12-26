@@ -7,6 +7,18 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/favicon/favicon-192.png">
+<style>
+#uarl-home #season-7 { background: #fff; color: #101422; }
+#uarl-home #season-7 h2 { color: inherit; }
+#season-7 table { width: 100%; border-collapse: collapse; margin: 2rem 0 1rem; text-align: left; }
+#season-7 :is(th,td) { padding: 1rem .5rem; border-bottom: 1px solid #ccd1dc; text-align: left; }
+#season-7 thead { background: #101422; color: white; }
+@media (max-width: 760px) {
+  #season-7 thead { position: absolute; clip-path: inset(100%); width: 1px; overflow: hidden; }
+  #season-7 tbody tr { display: grid; padding: .8rem 0; border-top: 1px solid #ccd1dc; }
+  #season-7 tbody :is(th,td) { border: 0; padding: .15rem 0; }
+}
+</style>
 </head><body data-route="/">
 <header id="header" class="uarl-native-header"><a class="uarl-native-brand" href="/"><img src="https://i.ibb.co/W8KhZZ9/imageedit-2-9823448714.png" alt="United Alliance Racing League"></a><nav class="uarl-native-nav" aria-label="Main navigation"><a href="/" class="is-active">Home</a><a href="/schedule/" class="">Schedule</a><a href="/race-center/" class="">Race Center</a><a href="/competition-guide/" class="">Rules + FAQ</a><a href="/drivers/" class="">Drivers</a><a href="/paint-schemes/" class="">Paint Booth</a><a href="/history/" class="">History</a></nav><button class="uarl-native-menu-btn" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></header>
 <aside class="uarl-native-drawer" aria-hidden="true"><div class="uarl-native-drawer-top"><img src="https://i.ibb.co/W8KhZZ9/imageedit-2-9823448714.png" alt=""><button type="button" aria-label="Close menu">×</button></div><div class="uarl-native-drawer-kicker">// RACE CONTROL · SEASON 6</div><nav><a href="/" class="is-active">Home</a><a href="/schedule/" class="">Schedule</a><a href="/race-center/" class="">Race Center</a><a href="/competition-guide/" class="">Rules + FAQ</a><a href="/drivers/" class="">Drivers</a><a href="/paint-schemes/" class="">Paint Booth</a><a href="/history/" class="">History</a></nav><a class="uarl-native-discord" href="https://discord.gg/PR8KsfBWgt" target="_blank" rel="noopener">GET INTO THE DISCORD ↗</a></aside><div class="uarl-native-scrim"></div>
@@ -1501,6 +1513,22 @@ button[aria-label="Return to the Race Center filters"] {
         <a href="/race-center/?event=d1-clash-2026-09-09#results">Results + replays →</a>
       </article>
     </div>
+  </section>
+
+  <section class="uarl-section-pad" id="season-7" aria-labelledby="s7-title">
+    <div class="uarl-section-kicker">Season 7</div>
+    <h2 id="s7-title">Team re-signings</h2>
+    <table aria-labelledby="s7-title">
+      <thead><tr><th scope="col">Team</th><th scope="col">Manufacturer</th><th scope="col">Car numbers</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Penske Racing</th><td>Ford</td><td>#22, #12</td></tr>
+        <tr><th scope="row">Dakota Sullivan Racing</th><td>Chevrolet</td><td>#16, #19</td></tr>
+        <tr><th scope="row">Aetherwing eMotorsports</th><td>TBA</td><td>#28, #33, #42, TBD</td></tr>
+        <tr><th scope="row">Goat Whitlock Motorsport</th><td>Chevrolet</td><td>#9, #24, #48, #84</td></tr>
+        <tr><th scope="row">Avery Motorsports</th><td>Ford</td><td>#05, #5, #6, #56 · #73 (part-time)</td></tr>
+      </tbody>
+    </table>
+    <p>Goat Whitlock Motorsport brings back #48 in place of #25 and keeps #84.</p>
   </section>
 
   <section class="uarl-explore uarl-section-pad">
